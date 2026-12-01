@@ -54,6 +54,11 @@ node tests/dev-server.mjs --fixtures      # http://127.0.0.1:4181, synthetic dat
 The app uses ES modules, so opening `index.html` from disk will not work; use the dev server.
 In fixtures mode `/api/trial` returns 404 by design (free sessions are not simulated).
 
+The Content-Security-Policy in `vercel.json` (report-only for now) allows inline scripts by
+SHA-256 hash. After editing an inline `<script>` in a page, run `node tests/csp-hashes.mjs --write`
+or `npm test` fails. A new third-party origin (script, font, API) also needs adding to the policy.
+Violation reports land in the Vercel runtime logs as lines starting with `csp `.
+
 ## Ship
 
 1. Merge the finished branch into `main`. Tests pass, tree clean.
